@@ -1,1 +1,1 @@
-# ai-bootcamp
+# Sagard AI Bootcamp - The Agentic Shift
