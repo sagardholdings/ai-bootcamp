@@ -1,0 +1,4 @@
+dspy-ai>=2.5.0
+openai>=1.0.0
+chromadb>=0.5.0
+pydantic>=2.0.0
