@@ -375,5 +375,3 @@ Once you're comfortable with the basics, here are some directions to take this f
 ## Credits
 
 Inspired by the [Mem0 architecture](https://github.com/mem0ai/mem0).
-Original article: [How to Build Your Own Custom LLM Memory Layer from Scratch](https://towardsdatascience.com/how-to-build-your-own-custom-llm-memory-layer-from-scratch/)
-Original source repo: [avbiswas/mem0-dspy](https://github.com/avbiswas/mem0-dspy)
