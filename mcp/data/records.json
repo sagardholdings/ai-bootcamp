@@ -1,0 +1,130 @@
+[
+  {
+    "id": "u1",
+    "owner_sub": "consumer-u1",
+    "name": "Sofia Park",
+    "address": "120 King St W, Toronto, ON",
+    "income": 92000,
+    "net_worth": 185000,
+    "assets_breakdown": {
+      "cash": 12000,
+      "investments": 98000,
+      "real_estate": 85000
+    },
+    "tfsa": 42000,
+    "rrsp": 38000,
+    "fhsa": 12000
+  },
+  {
+    "id": "u2",
+    "owner_sub": "consumer-u2",
+    "name": "Marcus Liu",
+    "address": "88 Hastings Ave, Vancouver, BC",
+    "income": 134000,
+    "net_worth": 410000,
+    "assets_breakdown": {
+      "cash": 22000,
+      "investments": 210000,
+      "real_estate": 178000
+    },
+    "tfsa": 68000,
+    "rrsp": 92000,
+    "fhsa": 14000
+  },
+  {
+    "id": "u3",
+    "owner_sub": "consumer-u3",
+    "name": "Amira Khan",
+    "address": "55 Albert Rd, Calgary, AB",
+    "income": 78000,
+    "net_worth": 132000,
+    "assets_breakdown": {
+      "cash": 9000,
+      "investments": 54000,
+      "real_estate": 69000
+    },
+    "tfsa": 31000,
+    "rrsp": 26000,
+    "fhsa": 8000
+  },
+  {
+    "id": "u4",
+    "owner_sub": "consumer-u4",
+    "name": "Elena Moretti",
+    "address": "14 Rue St-Paul, Montreal, QC",
+    "income": 112000,
+    "net_worth": 520000,
+    "assets_breakdown": {
+      "cash": 30000,
+      "investments": 280000,
+      "real_estate": 210000
+    },
+    "tfsa": 72000,
+    "rrsp": 140000,
+    "fhsa": 16000
+  },
+  {
+    "id": "u5",
+    "owner_sub": "consumer-u5",
+    "name": "Noah Patel",
+    "address": "210 Wellington St, Ottawa, ON",
+    "income": 68000,
+    "net_worth": 98000,
+    "assets_breakdown": {
+      "cash": 8000,
+      "investments": 42000,
+      "real_estate": 48000
+    },
+    "tfsa": 22000,
+    "rrsp": 18000,
+    "fhsa": 6000
+  },
+  {
+    "id": "u6",
+    "owner_sub": "consumer-u6",
+    "name": "Priya Desai",
+    "address": "9 Harbour Dr, Halifax, NS",
+    "income": 156000,
+    "net_worth": 740000,
+    "assets_breakdown": {
+      "cash": 45000,
+      "investments": 410000,
+      "real_estate": 285000
+    },
+    "tfsa": 88000,
+    "rrsp": 210000,
+    "fhsa": 18000
+  },
+  {
+    "id": "u7",
+    "owner_sub": "consumer-u7",
+    "name": "Lucas Graham",
+    "address": "77 Portage Ave, Winnipeg, MB",
+    "income": 99000,
+    "net_worth": 265000,
+    "assets_breakdown": {
+      "cash": 15000,
+      "investments": 120000,
+      "real_estate": 130000
+    },
+    "tfsa": 51000,
+    "rrsp": 64000,
+    "fhsa": 11000
+  },
+  {
+    "id": "u8",
+    "owner_sub": "consumer-u8",
+    "name": "Harper Nguyen",
+    "address": "305 Jasper Ave, Edmonton, AB",
+    "income": 84000,
+    "net_worth": 175000,
+    "assets_breakdown": {
+      "cash": 10000,
+      "investments": 76000,
+      "real_estate": 89000
+    },
+    "tfsa": 34000,
+    "rrsp": 42000,
+    "fhsa": 9000
+  }
+]

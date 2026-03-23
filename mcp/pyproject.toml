@@ -1,0 +1,12 @@
+[project]
+name = "financial-advisors-demo"
+version = "0.1.0"
+description = "Financial Advisors MCP Demo — OAuth + Role-Based Access Control with FastMCP"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.8.0",
+    "pydantic>=2.0.0",
+    "PyJWT>=2.8.0",
+    "cryptography>=41.0.0",
+    "httpx>=0.27.0",
+]

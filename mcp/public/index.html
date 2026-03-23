@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Advisors – MCP Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="halo"></div>
+    <main class="layout">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">MCP Demo</p>
+          <h1>Secure Financial Records Console</h1>
+        </div>
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Connecting…</span>
+          </div>
+          <div class="status-meta">
+            <span>Transport: stdio</span>
+            <span>SDK: FastMCP (Python)</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <aside class="panel sidebar">
+          <h2>Identity</h2>
+          <p class="muted">Sign in as a consumer or advisor to see role-based access.</p>
+
+          <div class="login-card" id="loginCard">
+            <label>
+              Role
+              <select id="roleSelect">
+                <option value="consumer">Consumer</option>
+                <option value="advisor_profile">Advisor (Profile)</option>
+                <option value="advisor_retirement">Advisor (Retirement)</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <label id="consumerSelectLabel">
+              Consumer
+              <select id="consumerSelect">
+                <option value="consumer-u1">U1 — Sofia Park</option>
+                <option value="consumer-u2">U2 — Marcus Liu</option>
+                <option value="consumer-u3">U3 — Amira Khan</option>
+                <option value="consumer-u4">U4 — Elena Moretti</option>
+                <option value="consumer-u5">U5 — Noah Patel</option>
+                <option value="consumer-u6">U6 — Priya Desai</option>
+                <option value="consumer-u7">U7 — Lucas Graham</option>
+                <option value="consumer-u8">U8 — Harper Nguyen</option>
+              </select>
+            </label>
+            <button id="signInButton">Sign In</button>
+          </div>
+
+          <div class="login-card hidden" id="sessionCard">
+            <div class="session-row">
+              <div>
+                <div class="session-label">Signed in as</div>
+                <div id="sessionRole" class="session-role">—</div>
+                <div id="sessionSub" class="session-sub">—</div>
+              </div>
+              <button class="ghost" id="signOutButton">Sign Out</button>
+            </div>
+          </div>
+
+          <label>
+            Record ID
+            <input id="recordId" value="u1" />
+          </label>
+
+          <div class="role-info" id="roleInfo"></div>
+        </aside>
+
+        <section class="panel main">
+          <div class="panel-header">
+            <div>
+              <h2>Actions</h2>
+              <p class="muted">Run role-limited MCP tool calls on the record.</p>
+            </div>
+            <button id="clearOutput" class="ghost">Clear</button>
+          </div>
+
+          <div class="actions">
+            <button data-tool="list_records">List Records</button>
+            <button data-tool="get_record">Get Record</button>
+            <button data-tool="update_record">Update Profile</button>
+            <button data-tool="retirement_projection">Retirement Projection</button>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Name
+              <input id="nameInput" placeholder="New name" />
+            </label>
+            <label>
+              Address
+              <input id="addressInput" placeholder="New address" />
+            </label>
+            <label>
+              Income
+              <input id="incomeInput" type="number" placeholder="90000" />
+            </label>
+          </div>
+
+          <div id="output" class="output">Waiting for a request…</div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Advisor Copilot</h2>
+              <p class="muted">Ask questions — the assistant calls MCP tools for you.</p>
+            </div>
+            <div class="chat-controls">
+              <button id="toggleChatFocus" class="ghost">Focus Chat</button>
+              <button id="clearChat" class="ghost">Clear Chat</button>
+            </div>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <div class="chat-input">
+            <textarea id="chatInput" rows="3" placeholder="Ask about a record or request an update…"></textarea>
+            <button id="sendChat">Ask</button>
+          </div>
+        </section>
+
+        <aside class="panel console">
+          <h2>Execution Console</h2>
+          <p class="muted">MCP tool calls and results.</p>
+          <div id="consoleLog" class="console-log"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
