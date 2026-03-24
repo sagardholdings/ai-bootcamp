@@ -28,7 +28,7 @@ User sends a message
         │
         ▼
 ┌─────────────────────────────────────────┐
-│  Step 4 · response_generator.py         │
+│  response_generator.py                  │
 │  DSPy ReAct agent                       │
 │  · Decides whether to search memory     │
 │  · Generates a response                 │
@@ -37,7 +37,7 @@ User sends a message
                 │  save_memory = True?
                 ▼
 ┌─────────────────────────────────────────┐
-│  Step 3 · update_memory.py              │
+│  update_memory.py                       │
 │  DSPy ReAct agent                       │
 │  · ADD    → store a new memory          │
 │  · UPDATE → enrich an existing one      │
@@ -47,14 +47,14 @@ User sends a message
                 │
                 ▼
 ┌─────────────────────────────────────────┐
-│  Step 1 · generate_embeddings.py        │
+│  generate_embeddings.py                 │
 │  OpenAI text-embedding-3-large          │
 │  · Converts text → 256-dim vectors      │
 └───────────────┬─────────────────────────┘
                 │
                 ▼
 ┌─────────────────────────────────────────┐
-│  Step 2 · vectordb.py  →  ChromaDB      │
+│  vectordb.py  →  ChromaDB               │
 │  Local persistent store (no Docker)     │
 │  · Insert / search / delete memories    │
 │  · Scoped by user_id                    │
