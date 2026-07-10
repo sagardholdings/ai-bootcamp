@@ -1,5 +1,5 @@
 # Sagard AI Bootcamp — The Agentic Shift
-> Two hands-on demos that show how production AI systems are actually built.
+> Three hands-on demos that show how production AI systems are actually built.
 > No black boxes. No magic. Just code you can run, break, and learn from.
 
 ---
@@ -8,15 +8,35 @@
 
 Modern AI products are not just prompts. They're systems — with memory, tools, access control, and the ability to act on behalf of real users.
 
-This repo contains two standalone demos that each tackle a different piece of that puzzle.
+This repo contains three standalone demos that each tackle a different piece of that puzzle.
 
 ---
 
 ```
   ai-bootcamp/
+  ├── harness/  ←  How do you run an agent with limits, traces, and tests?
   ├── memory/   ←  How does an LLM remember users across sessions?
   └── mcp/      ←  How do you give an LLM secure, controlled access to data?
 ```
+
+---
+
+## [`harness/`](./harness/README.md) — LangChain Agent Harness
+
+> *An agent chooses actions. The harness controls how those actions are allowed to run.*
+
+A small, testable runtime built with **LangChain**. It constructs the agent, exposes only
+allowlisted tools, enforces a step budget, and returns an auditable trace of every tool call.
+The tests use a scripted chat model, so the complete agent loop can be verified without an
+API key or network calls.
+
+**What you'll explore:**
+- Separating agent reasoning from runtime and policy controls
+- Dependency-injecting models and tools
+- Tool allowlists and runaway-agent step budgets
+- Deterministic tests for model responses and tool calls
+
+→ **[Full walkthrough in harness/README.md](./harness/README.md)**
 
 ---
 
@@ -59,9 +79,10 @@ Ships with a **Jupyter notebook** walkthrough and a **visual web UI** with a liv
 
 ## The Bigger Picture
 
-These two demos are building blocks of the same thing:
+These three demos are building blocks of the same thing:
 
 ```
+  harness/  →  the agent runs inside explicit limits and produces an auditable trace
   memory/   →  the LLM knows who you are and what you've told it before
   mcp/      →  the LLM can act on your behalf, with guardrails it can't circumvent
 ```
@@ -74,5 +95,5 @@ Put them together and you have the foundation of a real agentic system — one t
 
 - Python 3.10+
 - An OpenAI API key → [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) for the `mcp/` demo
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) for the `harness/` and `mcp/` demos
 - `pip` for the `memory/` demo

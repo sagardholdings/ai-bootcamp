@@ -1,0 +1,43 @@
+[project]
+name = "langchain-agent-harness-demo"
+version = "0.1.0"
+description = "A small, testable runtime harness for LangChain agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain==1.3.11",
+    "langchain-openai==1.3.3",
+]
+
+[project.scripts]
+agent-harness-demo = "agent_harness.cli:main"
+
+[dependency-groups]
+dev = [
+    "pyright==1.1.411",
+    "pytest==9.1.1",
+    "ruff==0.15.20",
+]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_harness"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
