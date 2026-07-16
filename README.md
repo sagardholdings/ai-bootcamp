@@ -1,5 +1,5 @@
 # Sagard AI Bootcamp — The Agentic Shift
-> Two hands-on demos that show how production AI systems are actually built.
+> Three hands-on demos that show how production AI systems are actually built.
 > No black boxes. No magic. Just code you can run, break, and learn from.
 
 ---
@@ -8,14 +8,15 @@
 
 Modern AI products are not just prompts. They're systems — with memory, tools, access control, and the ability to act on behalf of real users.
 
-This repo contains two standalone demos that each tackle a different piece of that puzzle.
+This repo contains three standalone demos that each tackle a different piece of that puzzle.
 
 ---
 
 ```
   ai-bootcamp/
-  ├── memory/   ←  How does an LLM remember users across sessions?
-  └── mcp/      ←  How do you give an LLM secure, controlled access to data?
+  ├── memory/       ←  How does an LLM remember users across sessions?
+  ├── mcp/          ←  How do you give an LLM secure, controlled access to data?
+  └── multi-agent/  ←  How do you structure many agents into one working system?
 ```
 
 ---
@@ -57,16 +58,34 @@ Ships with a **Jupyter notebook** walkthrough and a **visual web UI** with a liv
 
 ---
 
+## [`multi-agent/`](./multi-agent/README.md) — Multi-Agent Workflows Demo
+
+> *One agent with a huge context works. Five small agents with the right structure work better.*
+
+Five multi-agent orchestration patterns — **Chain**, **Orchestrator + workers**, **Router**, **Reflection**, and **Parallel** — each run against the *same* scenario (a disputed $124 bank charge) so what you're comparing is the shape, not the task. Built with **OpenAI** and plain Python: the entire harness is one ~15-line `agent()` function, with an optional **LangGraph** version at the end.
+
+**What you'll explore:**
+- Why one-agent-does-everything works but doesn't scale (real token counts printed at every step)
+- Hand-offs that pass short summaries instead of whole conversations
+- An orchestrator that plans as JSON, delegates to a worker registry, and consolidates
+- A critic agent that rejects drafts with reasons — the writer is never the approver
+- Fanning out a batch on a thread pool and merging with a dedicated agent
+
+→ **[Full walkthrough in multi-agent/README.md](./multi-agent/README.md)**
+
+---
+
 ## The Bigger Picture
 
-These two demos are building blocks of the same thing:
+These three demos are building blocks of the same thing:
 
 ```
-  memory/   →  the LLM knows who you are and what you've told it before
-  mcp/      →  the LLM can act on your behalf, with guardrails it can't circumvent
+  memory/       →  the LLM knows who you are and what you've told it before
+  mcp/          →  the LLM can act on your behalf, with guardrails it can't circumvent
+  multi-agent/  →  many small agents, structured so the system stays legible and testable
 ```
 
-Put them together and you have the foundation of a real agentic system — one that can hold context, take actions, and respect access boundaries across sessions and users.
+Put them together and you have the foundation of a real agentic system — one that can hold context, take actions, respect access boundaries, and divide work across specialised agents.
 
 ---
 
@@ -74,5 +93,5 @@ Put them together and you have the foundation of a real agentic system — one t
 
 - Python 3.10+
 - An OpenAI API key → [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) for the `mcp/` demo
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) for the `mcp/` and `multi-agent/` demos
 - `pip` for the `memory/` demo

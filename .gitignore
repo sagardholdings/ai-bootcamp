@@ -15,3 +15,6 @@ venv/
 
 # Generated at runtime
 jwks.json
+
+# Secrets
+.env
