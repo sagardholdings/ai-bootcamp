@@ -1,5 +1,5 @@
 # Sagard AI Bootcamp — The Agentic Shift
-> Three hands-on demos that show how production AI systems are actually built.
+> Three hands-on demos that show how production AI systems are actually built, plus a skills library for building software the same way.
 > No black boxes. No magic. Just code you can run, break, and learn from.
 
 ---
@@ -8,15 +8,16 @@
 
 Modern AI products are not just prompts. They're systems — with memory, tools, access control, and the ability to act on behalf of real users.
 
-This repo contains three standalone demos that each tackle a different piece of that puzzle.
+This repo contains three standalone demos that each tackle a different piece of that puzzle, plus a fourth folder that isn't a demo of an AI system but a set of skills for *building* one with Claude Code.
 
 ---
 
 ```
   ai-bootcamp/
-  ├── memory/       ←  How does an LLM remember users across sessions?
-  ├── mcp/          ←  How do you give an LLM secure, controlled access to data?
-  └── multi-agent/  ←  How do you structure many agents into one working system?
+  ├── memory/            ←  How does an LLM remember users across sessions?
+  ├── mcp/               ←  How do you give an LLM secure, controlled access to data?
+  ├── multi-agent/       ←  How do you structure many agents into one working system?
+  └── ai-coding-skills/  ←  How do you get an AI coding agent to build the right thing?
 ```
 
 ---
@@ -75,6 +76,25 @@ Five multi-agent orchestration patterns — **Chain**, **Orchestrator + workers*
 
 ---
 
+## [`ai-coding-skills/`](./ai-coding-skills/README.md) — AI-Native SDLC Skills
+
+> *You bring a rough idea. Five skills turn it into aligned, tested, reviewed code — one small piece at a time.*
+
+Five [Claude Code Skills](https://docs.claude.com/en/docs/claude-code/skills), vendored from [`mattpocock/skills`](https://github.com/mattpocock/skills), that chain into a repeatable pipeline: interview you until you agree on what to build, write that agreement down as a spec, slice the spec into small ordered tickets, build one ticket at a time test-first, then check the result two ways — against your conventions, and against the original ask. Each skill's only input is the previous one's output.
+
+Unlike the other three folders, this isn't a demo you run — it's a reference you install into your own Claude Code project.
+
+**What you'll explore:**
+- `/grill-me` — a decision-tree interview that looks up facts itself and only asks you real judgment calls
+- `/to-spec` → `/to-tickets` — turning a conversation into user stories, then into vertical, independently-shippable tickets
+- `/implement` — genuine red-then-green test-first development, one ticket per run
+- `/code-review` — two independent reviewers (standards vs. spec) that never merge their findings into one score
+- Two skills you never invoke directly (`grilling`, `tdd`) that the pipeline skills quietly delegate to
+
+→ **[Full walkthrough in ai-coding-skills/README.md](./ai-coding-skills/README.md)**
+
+---
+
 ## The Bigger Picture
 
 These three demos are building blocks of the same thing:
@@ -87,11 +107,17 @@ These three demos are building blocks of the same thing:
 
 Put them together and you have the foundation of a real agentic system — one that can hold context, take actions, respect access boundaries, and divide work across specialised agents.
 
+`ai-coding-skills/` sits one level up from this diagram: it's not a piece of the *system* you're building, it's the *process* you use to build it — and any of it — correctly.
+
 ---
 
 ## Prerequisites
 
+For `memory/`, `mcp/`, and `multi-agent/`:
 - Python 3.10+
 - An OpenAI API key → [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) for the `mcp/` and `multi-agent/` demos
 - `pip` for the `memory/` demo
+
+For `ai-coding-skills/`:
+- [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) — no Python or OpenAI key needed
