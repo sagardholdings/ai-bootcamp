@@ -1,5 +1,5 @@
 # Multi-Agent Workflows Demo
-> Five orchestration patterns, one dispute, ~15 lines of harness.
+> Five orchestration patterns, one loan application, ~15 lines of harness.
 > Run it, break it, learn it!
 
 Built with **OpenAI** + plain Python — no agent framework required (with an optional **LangGraph** comparison at the end). Designed as a hands-on demo for engineers exploring how multi-agent systems are actually structured: the model never changes, only the shape of the work does.
@@ -10,39 +10,40 @@ Built with **OpenAI** + plain Python — no agent framework required (with an op
 
 Most "multi-agent" explanations stay abstract. This demo doesn't.
 
-It takes **one scenario** — Dana disputes a $124 charge in the EQ Bank app — and runs it through **five different team shapes**, printing real token counts and hand-offs at every step so you can see exactly what each agent's context looks like:
+It takes **one scenario** — a personal-loan application that needs a credit-worthiness memo — and runs it through **five different team shapes**, printing real token counts and hand-offs at every step so you can see exactly what each agent's context looks like:
 
 | # | Pattern | One line |
 |---|---------|----------|
-| 1 | **Chain** | agents in a line, short summaries between |
-| 2 | **Orchestrator + workers** | a manager holds the story, workers get one instruction |
+| 1 | **Chain** | Gather → Assess → Memo, short summaries between |
+| 2 | **Orchestrator + workers** | a manager holds the state, workers get one instruction |
 | 3 | **Router** | triage reads it, picks one lane |
 | 4 | **Reflection** | the writer is never the approver |
-| 5 | **Parallel** | a batch of isolated runs, merged at the end |
+| 5 | **Parallel** | Monday's 30 deals as isolated runs, merged at the end |
 
-The punchline: it's the **same dispute and the same model every single time** — only the structure changes. The whole "framework" is one ~15-line `agent()` function.
+The punchline: it's the **same application and the same model every single time** — only the structure changes. The whole "framework" is one ~15-line `agent()` function.
 
 ---
 
 ## Architecture
 
 ```
-  Baseline            one agent, four jobs, one big context
+  Baseline            one agent, every job, one big context
 
-  1 · Chain           intake → evidence → decision → reply
+  1 · Chain           gather → assess → memo
                       (short summary passed at each hand-off)
 
   2 · Orchestrator    orchestrator plans (as JSON) → dispatches to a
-                      worker registry → consolidates the results
+                      worker registry → consolidates the decision
 
-  3 · Router          triage agent classifies each message →
-                      exactly one specialist lane handles it
+  3 · Router          router agent classifies each new deal →
+                      exactly one lane handles it (personal loan = the chain)
 
-  4 · Reflection      drafter writes → critic reviews against a
-                      checklist → approve, or back with reasons
+  4 · Reflection      memo agent drafts → critic reviews against a
+                      checklist (policy cited? PII masked?) → approve,
+                      or back with reasons
 
-  5 · Parallel        5 disputes fan out on a thread pool →
-                      merge agent writes the shift handover
+  5 · Parallel        30 deals fan out on a thread pool →
+                      merge agent writes the Monday queue summary
 ```
 
 ### File Overview
@@ -55,7 +56,7 @@ The punchline: it's the **same dispute and the same model every single time** �
 
 ### The Scenario
 
-Dispute **#4821**: Dana reports a $124 charge at `NORTHSTAR*EQUIP TORONTO` that isn't hers. Two mocked bank systems (`fetch_card_records`, `get_policy`) stand in for real APIs — in production these would sit behind MCP tools (see the [`mcp/`](../mcp/README.md) demo). Mocking them keeps the run deterministic and safe.
+Personal-loan application **LN-2041**: Jordan Reyes (fictional) asks for $25,000 over 60 months. Three jobs, three station agents — **Gather** (bureau + income docs), **Assess** (ratios + policy check), **Memo** (memo + recommendation). Mocked bank systems (`fetch_bureau_report`, `fetch_income_docs`, `get_policy`) stand in for real APIs — in production these would sit behind MCP tools (see the [`mcp/`](../mcp/README.md) demo). The debt-service maths (`calc_ratios`) is plain Python: the model applies policy, it never does the arithmetic. Mocking keeps the run deterministic and safe. All names and data are fictional.
 
 ---
 
@@ -107,12 +108,12 @@ uv run jupyter lab multi_agent_patterns_demo.ipynb
 Run cells top to bottom. The notebook walks through:
 
 1. The entire "framework" — an agent is just a system prompt + one job + a model call
-2. **Baseline** — one agent doing all four jobs in one big context (note the input size!)
-3. **Pattern 1 · Chain** — four agents in a line, watch the token counts stay small
+2. **Baseline** — one agent doing every job in one big context (note the input size!)
+3. **Pattern 1 · Chain** — gather → assess → memo, watch the token counts stay small
 4. **Pattern 2 · Orchestrator + workers** — the manager plans as JSON, delegates, consolidates
-5. **Pattern 3 · Router** — three different messages, three different specialist lanes
-6. **Pattern 4 · Reflection** — a deliberately naive first draft gets rejected by the critic, with reasons
-7. **Pattern 5 · Parallel** — five disputes, one wall-clock, one merge agent
+5. **Pattern 3 · Router** — three different deals, three different lanes (personal loan runs the chain)
+6. **Pattern 4 · Reflection** — a deliberately naive first memo gets rejected by the critic, with reasons
+7. **Pattern 5 · Parallel** — Monday's 30 deals, one wall-clock, one merge agent
 8. **Wrap-up** — total call/token counts, and the decision rule for picking a pattern
 9. **Optional · LangGraph** — the front of the chain rebuilt as a graph, so you can see a framework is the same idea with state made explicit
 

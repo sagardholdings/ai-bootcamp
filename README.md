@@ -63,7 +63,7 @@ Ships with a **Jupyter notebook** walkthrough and a **visual web UI** with a liv
 
 > *One agent with a huge context works. Five small agents with the right structure work better.*
 
-Five multi-agent orchestration patterns — **Chain**, **Orchestrator + workers**, **Router**, **Reflection**, and **Parallel** — each run against the *same* scenario (a disputed $124 bank charge) so what you're comparing is the shape, not the task. Built with **OpenAI** and plain Python: the entire harness is one ~15-line `agent()` function, with an optional **LangGraph** version at the end.
+Five multi-agent orchestration patterns — **Chain**, **Orchestrator + workers**, **Router**, **Reflection**, and **Parallel** — each run against the *same* scenario (a personal-loan application that needs a credit-worthiness memo) so what you're comparing is the shape, not the task. Built with **OpenAI** and plain Python: the entire harness is one ~15-line `agent()` function, with an optional **LangGraph** version at the end.
 
 **What you'll explore:**
 - Why one-agent-does-everything works but doesn't scale (real token counts printed at every step)
