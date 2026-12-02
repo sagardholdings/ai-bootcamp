@@ -56,7 +56,7 @@ The punchline: it's the **same application and the same model every single time*
 
 ### The Scenario
 
-Personal-loan application **LN-2041**: Jordan Reyes (fictional) asks for $25,000 over 60 months. Three jobs, three station agents — **Gather** (bureau + income docs), **Assess** (ratios + policy check), **Memo** (memo + recommendation). Mocked bank systems (`fetch_bureau_report`, `fetch_income_docs`, `get_policy`) stand in for real APIs — in production these would sit behind MCP tools (see the [`mcp/`](../mcp/README.md) demo). The debt-service maths (`calc_ratios`) is plain Python: the model applies policy, it never does the arithmetic. Mocking keeps the run deterministic and safe. All names and data are fictional.
+Personal-loan application **LN-2041**: Jordan Reyes (fictional) asks for $25,000 over 60 months. Three jobs, three station agents — **Gather** (bureau + income docs), **Assess** (ratios + policy check), **Memo** (memo + recommendation). Mocked bank systems (`fetch_bureau_report`, `fetch_income_docs`, `get_policy`) stand in for real APIs — in production these would sit behind MCP tools (see the [`mcp/`](../mcp/README.md) demo). The ratios and Policy 3.1 pass/fail checks (`calc_ratios`) are plain Python: the model reads the verdicts and writes the judgement, it never does the arithmetic or number comparisons. Mocking keeps the run deterministic and safe. All names and data are fictional.
 
 ---
 
